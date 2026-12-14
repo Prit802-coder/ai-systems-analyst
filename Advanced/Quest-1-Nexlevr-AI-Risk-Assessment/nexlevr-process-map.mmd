@@ -1,0 +1,50 @@
+flowchart TD
+    A([Start]) --> B[User submits request]
+    B --> C[User Interface]
+    C --> D[Authentication and Authorization]
+
+    D --> E{User authorized?}
+
+    E -->|No| F[Reject request]
+    F --> L[Log security event]
+
+    E -->|Yes| G[Input Validation and Safety Check]
+
+    G --> H{Input safe?}
+
+    H -->|No| I[Block or flag request]
+    I --> L
+
+    H -->|Yes| J[Application Backend]
+    J --> K[Classify and Understand Request]
+
+    K --> M{Knowledge required?}
+
+    M -->|Yes| N[Retrieve authorized documents]
+    N --> O[Verify document access]
+    O --> P[Provide relevant context to AI]
+
+    M -->|No| Q[Prepare request for AI]
+
+    P --> R[AI Model Generates Response]
+    Q --> R
+
+    R --> S[Output Validation]
+
+    S --> T{Response safe and appropriate?}
+
+    T -->|Yes| U[Deliver Response to User]
+    T -->|No| V[Human Review / Escalation]
+
+    V --> W{Human approves?}
+
+    W -->|Yes| U
+    W -->|No| X[Reject or revise response]
+
+    U --> Y[Record Interaction Metadata]
+    X --> Y
+    L --> Z[Security Monitoring]
+    Y --> AA[Performance and Risk Monitoring]
+
+    AA --> AB([End])
+    Z --> AB
