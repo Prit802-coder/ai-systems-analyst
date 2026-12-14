@@ -1,0 +1,66 @@
+flowchart TD
+
+    A([Start: AI Use-Case Proposal]) --> B[Department Submits AI Proposal]
+
+    B --> C[Initial Information Completeness Check]
+
+    C --> D{Information Complete?}
+
+    D -->|No| E[Return Proposal for Missing Information]
+    E --> B
+
+    D -->|Yes| F[AI Eligibility Screening]
+
+    F --> G{Eligible AI Use Case?}
+
+    G -->|No| H[Classify as Out of Scope]
+    H --> I([End: Outside Evaluation Scope])
+
+    G -->|Yes| J[Register AI Proposal]
+
+    J --> K[Business Value Assessment]
+
+    K --> L[Technical Feasibility Assessment]
+
+    L --> M[Data Readiness Assessment]
+
+    M --> N[Privacy and Security Assessment]
+
+    N --> O[Risk and Ethical Assessment]
+
+    O --> P[Legal and Regulatory Screening]
+
+    P --> Q[Consolidated Evaluation and Scoring]
+
+    Q --> R{Mandatory Requirements Satisfied?}
+
+    R -->|No| S{Can Issues Be Resolved?}
+
+    S -->|No| T[Reject Proposal]
+    S -->|Yes| U[Defer for Further Review or Remediation]
+
+    T --> V([End: Decision Recorded])
+
+    U --> W[Governance Review]
+
+    R -->|Yes| W
+
+    W --> X{Final Governance Decision}
+
+    X -->|Approve| Y[Approve AI Initiative]
+
+    X -->|Conditional Approval| Z[Define Conditions and Required Controls]
+
+    X -->|Reject| AA[Reject AI Initiative]
+
+    X -->|Defer| AB[Request Additional Assessment]
+
+    Y --> AC[Document Decision and Responsibilities]
+
+    Z --> AC
+
+    AA --> AC
+
+    AB --> AC
+
+    AC --> AD([End: Evaluation Completed])
